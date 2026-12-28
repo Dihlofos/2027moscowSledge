@@ -1,0 +1,23 @@
+@use 'sass:color';
+
+// Московские сани · 23.12 · 4:6999
+$black:      #000000;
+$white:      #FFFFFF;
+$ink:        #0E0A1F;
+$blue-10:    #ABE1FA;
+$blue-25:    #86CBEA;
+$blue-100:   #0089CF;
+$blue-200:   #124680;
+$ice:        #D5F0FD;
+$blue-50:    #E1EBF4;
+$red-100:    #ED1C24;
+$red-200:    #B11116;
+$cream:      #FFEBDB;
+
+$section-background: color.mix($white, $blue-10, 50%);
+
+// Font families
+$xmind:          "Xmind", "Arial", sans-serif;
+$finlandica-text: "Finlandica Text", "Arial", sans-serif;
+$golos-text:     "Golos Text", "Arial", sans-serif;
+$jost:           "Jost", "Arial", sans-serif;
