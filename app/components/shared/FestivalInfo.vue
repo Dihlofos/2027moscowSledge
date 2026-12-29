@@ -23,18 +23,18 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: 20.8rem;
-  padding: 8.8rem 0 12.5rem;
+  padding-bottom: 12.5rem;
   background: $red-100;
   color: $white;
 
   @media (max-width: $tablet) {
     gap: 10rem;
-    padding-block: 6rem 8rem;
+    padding-bottom: 8rem;
   }
 
   @media (max-width: $mobile) {
     gap: 6.4rem;
-    padding-block: 4.8rem 6rem;
+    padding-bottom: 6rem;
   }
 }
 

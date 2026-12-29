@@ -12,6 +12,8 @@ const props = defineProps({
   <a
     v-if="to"
     :href="to"
+    :target="/^(https?:)?\/\//i.test(to) ? '_blank' : null"
+    :rel="/^(https?:)?\/\//i.test(to) ? 'noopener noreferrer' : null"
     :class="['button', `button--${variant}`, `button--${size}`]"
   >
     <slot />

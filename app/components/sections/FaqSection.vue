@@ -75,8 +75,8 @@ function isOpen(index) {
                       :href="part.href"
                       v-anchor
                       @click.stop
-                      :target="part.href === '#map' ? null : '_blank'"
-                      :rel="part.href === '#map' ? null : 'noopener noreferrer'"
+                      :target="part.href.startsWith('#') ? null : '_blank'"
+                      :rel="part.href.startsWith('#') ? null : 'noopener noreferrer'"
                     >{{ part.text }}</a>
                     <template v-else>{{ part.text }}</template>
                   </template>

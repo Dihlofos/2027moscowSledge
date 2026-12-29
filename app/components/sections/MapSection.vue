@@ -13,6 +13,8 @@ defineProps({ map: { type: Object, required: true } })
           :key="link.label"
           class="map__link"
           :href="link.href || undefined"
+          target="_blank"
+          rel="noopener noreferrer"
           :aria-disabled="!link.href"
         >
           {{ link.label }}

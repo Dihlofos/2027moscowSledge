@@ -24,6 +24,15 @@ defineProps({ about: { type: Object, required: true } })
 .about {
   width: min(99.6rem, calc(100% - 4rem));
   margin-inline: auto;
+  padding-top: 8.8rem;
+
+  @media (max-width: $tablet) {
+    padding-top: 6rem;
+  }
+
+  @media (max-width: $mobile) {
+    padding-top: 4.8rem;
+  }
 }
 
 .about__intro {

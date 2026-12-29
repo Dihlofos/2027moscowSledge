@@ -43,7 +43,7 @@ export default {
     parentalConsent: { href: '/docs/reject_child.pdf', label: 'Согласие родителей на участие несовершеннолетнего' },
     participationConsent: { href: '/docs/reject.pdf', label: 'Согласие на участие и обработку персональных данных' },
     privacyPolicy: {
-      href: '/docs/policy.pdf',
+      href: '/docs/policy2.pdf',
       label: 'Политика конфиденциальности',
       cookieLinkLabel: 'условиями обработки cookie-файлов',
     },

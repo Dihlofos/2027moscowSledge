@@ -9,7 +9,7 @@ defineProps({
 <template>
   <ul class="logos" :class="{ 'logos--tiled': tiled, 'logos--mobile-compact': mobileCompact }">
     <li v-for="item in items" :key="item.src" class="logos__item">
-      <a class="logos__link" :href="item.href">
+      <a class="logos__link" :href="item.href" target="_blank" rel="noopener noreferrer">
         <Image
           class="logos__image"
           :src="tiled && item.tiledSrc ? item.tiledSrc : item.src"

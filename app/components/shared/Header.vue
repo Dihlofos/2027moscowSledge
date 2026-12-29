@@ -87,6 +87,9 @@ onUnmounted(() => {
     @media (max-width: $tablet) {
       margin-top: 1rem;
     }
+    @media (max-width: $mobile) {
+      display: none;
+    }
   }
   &__logo-image {
     display: block;
