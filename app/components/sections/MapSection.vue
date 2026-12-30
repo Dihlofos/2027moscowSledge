@@ -1,5 +1,9 @@
 <script setup>
-defineProps({ map: { type: Object, required: true } })
+import DirectionModal from '~/components/shared/DirectionModal.vue'
+
+const props = defineProps({ map: { type: Object, required: true } })
+const directionsLink = computed(() => props.map.links.find(link => link.action === 'directions'))
+const directions = ref(null)
 </script>
 
 <template>
@@ -8,17 +12,27 @@ defineProps({ map: { type: Object, required: true } })
       <h2 id="map-title" class="map__title">{{ map.title }}</h2>
       <p class="map__address">{{ map.venue }}<br />{{ map.address }}</p>
       <div class="map__links">
-        <a
-          v-for="link in map.links"
-          :key="link.label"
-          class="map__link"
-          :href="link.href || undefined"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-disabled="!link.href"
-        >
-          {{ link.label }}
-        </a>
+        <template v-for="link in map.links" :key="link.label">
+          <button
+            v-if="link.action === 'directions'"
+            type="button"
+            class="map__link"
+            aria-haspopup="dialog"
+            @click="directions.open()"
+          >
+            {{ link.label }}
+          </button>
+          <a
+            v-else
+            class="map__link"
+            :href="link.href || undefined"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-disabled="!link.href"
+          >
+            {{ link.label }}
+          </a>
+        </template>
       </div>
       <ol class="map__legend">
         <li v-for="(place, index) in map.places" :key="place" class="map__place">
@@ -30,6 +44,13 @@ defineProps({ map: { type: Object, required: true } })
     <div class="map__image">
       <Image :src="map.image" alt="Схема фестиваля с номерами площадок" width="876" height="712" />
     </div>
+    <DirectionModal
+      v-if="directionsLink"
+      ref="directions"
+      :title="directionsLink.label"
+      :address="`${map.venue}, ${map.address}`"
+      :sections="map.directions"
+    />
   </section>
 </template>
 
@@ -78,6 +99,9 @@ defineProps({ map: { type: Object, required: true } })
 }
 
 .map__link {
+  border: none;
+  font: inherit;
+  cursor: pointer;
   padding: 1rem 2.2rem;
   border-radius: 10rem;
   color: $blue-100;
