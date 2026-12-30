@@ -3,16 +3,13 @@ import Logos from '~/components/shared/Logos.vue'
 import Container from '~/components/ui/Container.vue'
 import Image from '~/components/ui/Image.vue'
 
-const props = defineProps({
+defineProps({
   title: { type: String, required: true },
   organizersTitle: { type: String, required: true },
   organizers: { type: Array, required: true },
   logos: { type: Array, required: true },
 })
 
-const partnerTiles = computed(() =>
-  Array.from({ length: Math.max(3, props.logos.length) }, (_, index) => props.logos[index])
-)
 </script>
 
 <template>
@@ -22,21 +19,23 @@ const partnerTiles = computed(() =>
       <Logos :items="organizers" tiled />
 
       <h2 id="partners-title" class="partners__title partners__title--second">{{ title }}</h2>
-      <ul class="partners__list" role="list" :aria-hidden="logos.length ? undefined : true">
-        <li
-          v-for="(logo, index) in partnerTiles"
-          :key="logo?.src ?? index"
-          class="partners__tile"
-          :aria-hidden="logo ? undefined : true"
-        >
-          <Image
-            v-if="logo"
-            class="partners__logo"
-            :src="logo.src"
-            :alt="logo.alt"
-            :width="logo.width"
-            :height="logo.height"
-          />
+      <ul class="partners__list" role="list">
+        <li v-for="logo in logos" :key="logo.src" class="partners__tile">
+          <component
+            :is="logo.href ? 'a' : 'div'"
+            :href="logo.href || undefined"
+            :target="logo.href ? '_blank' : undefined"
+            :rel="logo.href ? 'noopener noreferrer' : undefined"
+            class="partners__content"
+          >
+            <Image
+              class="partners__logo"
+              :src="logo.src"
+              :alt="logo.alt"
+              :width="logo.width"
+              :height="logo.height"
+            />
+          </component>
         </li>
       </ul>
     </Container>
@@ -111,6 +110,12 @@ const partnerTiles = computed(() =>
     min-height: 8rem;
     padding: 1rem;
   }
+}
+
+.partners__content {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .partners__logo {

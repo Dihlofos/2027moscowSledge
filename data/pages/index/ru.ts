@@ -244,7 +244,10 @@ export default {
   partners: {
     title: 'Партнёры',
     organizersTitle: 'Организаторы фестиваля',
-    logos: [],
+    logos: [
+      { src: '/images/logos/mash.svg', alt: 'Mash', href: 'https://max.ru/mash', width: 427, height: 486 },
+      { src: '/images/logos/sts.png', alt: 'СТС', href: 'https://ctc.ru/', width: 1359, height: 659 },
+    ],
   },
   faq: {
     title: 'Вопросы и ответы',
