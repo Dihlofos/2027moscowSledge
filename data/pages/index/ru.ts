@@ -24,7 +24,7 @@ export default {
         decor: '/images/about/decor2.svg',
       },
       {
-        title: 'Снежные игры с призами от MASH',
+        title: 'Снежные игры с призами от Mash',
         description: 'Строительство снежной крепости, конкурс снеговиков и разбивание ледяных фигур',
         decor: '/images/about/decor3.svg',
       },
@@ -98,7 +98,7 @@ export default {
             { time: '14:30–15:00', title: 'Прямое включение со склона' },
           ],
           [
-            { time: '15:00–15:30', title: 'Активности от MASH' },
+            { time: '15:00–15:30', title: 'Активности от Mash' },
             {
               time: '15:30–16:00',
               title: 'Выступление\nгруппы «Комната Культуры»',
@@ -158,10 +158,10 @@ export default {
   },
   specialProgram: [
     {
-      id: 'mash',
-      title: 'Спецпрограмма MASH',
+      id: 'Mash',
+      title: 'Спецпрограмма новостного канала Mash',
       location: 'Сцена и горка',
-      description: 'Команда MASH подготовила для гостей зимние испытания и необычные развлечения',
+      description: 'Команда Mash подготовила для гостей зимние испытания и необычные развлечения',
       activities: [
         {
           title: 'Конкурс снеговиков',
@@ -173,12 +173,12 @@ export default {
           description: 'Командное строительство снежной крепости и битва снежками',
         },
         {
-          title: 'Ледяной MASH-кот',
+          title: 'Ледяной Mash-кот',
           description: 'Ледяные фигуры со спрятанными призами — разбейте лед, чтобы забрать подарок',
         },
         {
           title: 'Заезд усачей',
-          description: 'Команда MASH выходит на старт — смотрим, кто первым придет на финиш',
+          description: 'Команда Mash выходит на старт — смотрим, кто первым придет на финиш',
           cream: true,
         },
       ],
@@ -245,7 +245,7 @@ export default {
     title: 'Партнёры',
     organizersTitle: 'Организаторы фестиваля',
     logos: [
-      { src: '/images/logos/mash.svg', alt: 'Mash', href: 'https://max.ru/mash', width: 427, height: 486 },
+      { src: '/images/logos/Mash.svg', alt: 'Mash', href: 'https://max.ru/Mash', width: 427, height: 486 },
       { src: '/images/logos/sts.png', alt: 'СТС', href: 'https://ctc.ru/', width: 1359, height: 659 },
     ],
   },

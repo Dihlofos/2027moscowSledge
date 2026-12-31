@@ -17,7 +17,7 @@ defineProps({ groups: { type: Array, required: true } })
         </div>
         <p class="special__description">{{ group.description }}</p>
       </div>
-      <ul class="special__cards" :class="{ 'special__cards--pairs': group.id === 'mash' }">
+      <ul class="special__cards" :class="{ 'special__cards--pairs': group.id === 'Mash' }">
         <li v-for="activity in group.activities" :key="activity.title"
           class="special__card" :class="{ 'special__card--cream': activity.cream }">
           <h3 class="special__name">{{ activity.title }}</h3>

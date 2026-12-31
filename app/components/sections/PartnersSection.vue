@@ -102,13 +102,14 @@ defineProps({
   justify-content: center;
   min-width: 0;
   min-height: 13rem;
-  padding: 2.4rem 3.6rem;
+  padding: 1.5rem 2rem;
   border-radius: 1.2rem;
   background-color: $white;
 
   @media (max-width: $mobile) {
+    flex-basis: calc((100% - 1.6rem) / 2);
     min-height: 8rem;
-    padding: 1rem;
+    padding: 1.5rem;
   }
 }
 
@@ -120,9 +121,12 @@ defineProps({
 
 .partners__logo {
   display: block;
-  max-width: 100%;
-  max-height: 6rem;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 11rem;
+  object-fit: contain;
+
+  @media (max-width: $mobile) {
+    height: 9rem;
+  }
 }
 </style>
